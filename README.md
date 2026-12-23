@@ -22,7 +22,7 @@ Chainlink decides, the contract pays, nobody can change the result.
 
 </div>
 
-<p align="center"><img src="img/home-day.png" alt="The home page by day: boats with coin names on their sails race across turquoise water, the leader has a yellow sail" width="100%"></p>
+<p align="center"><img src="img/home-day.png" alt="The home page by day: eight boats, each in its coin's colours, race across turquoise water" width="100%"></p>
 <p align="center"><img src="img/home-night.png" alt="The same page at night, under stars and northern lights" width="49%"> <img src="img/market.png" alt="A market page: odds, the price against the line, and the stake panel" width="49%"></p>
 
 > [!NOTE]
@@ -33,14 +33,17 @@ Chainlink decides, the contract pays, nobody can change the result.
 **Markets.** Pick a coin, a price and a time: "Will BTC be above $49,600 on 30 Dec 2026, 13:00 UTC?" Stake on yes or no. At that moment the contract
 takes the Chainlink price in force. The winning side gets its stakes back and shares the losing pool, minus 3%.
 
-**The Regatta.** Eight coins race for 24 hours, every day from 16:00 UTC. Back a boat before the start; the best percentage change wins and its
+<p align="center"><img src="img/maker.png" alt="Making a market: the past price, a funnel of typical moves and the price line to drag" width="100%"></p>
+
+**The Regatta.** Eight coins race for 24 hours, every day from 16:00 UTC. All boats start at the same second, from zero, and stakes close before that. The best percentage change wins and its
 backers share the pot. If nobody backed the winner, the pot becomes treasure for the next race.
 
 <p align="center"><img src="img/regatta.png" alt="The Regatta: the race, its standings and the panel to back a boat" width="100%"></p>
 
 ## What is different here
 
-- **The picture is the data.** Each boat stands where its coin's real price change puts it. A coin without a price since the start stays at the start line.
+- **The picture is the data.** Each boat stands where its coin's real price change puts it. The front sail is green when the coin is up and red when it is down.
+- **No obvious questions.** "BTC above a million in ten minutes?" is refused by the contract: the price must be within twice the coin's typical move for the time left. The same is asked at every stake, so nobody can join the sure side late.
 - **One pot, pay with anything.** Everybody plays in the same USDC pot. Pay with EURC, ETH or cbBTC: it is swapped on Uniswap in the same transaction, with a floor you can see. We add nothing.
 - **Paid without asking.** Winnings and refunds are sent to the wallet that staked, usually within minutes. Anybody can send them, nobody can redirect them.
 - **Early wind.** A stake at the opening counts 1.5x when the losing pool is shared, falling to 1x at the close.
@@ -70,9 +73,9 @@ If the site disappears, [one file on your own disk](https://github.com/adaptives
 
 | | |
 |---|---|
-| Markets | [`0x11F6Dd68De50997f12089D74F325D8e19F022Ad5`](https://sepolia.basescan.org/address/0x11F6Dd68De50997f12089D74F325D8e19F022Ad5) |
-| Regatta | [`0x9cFeEC33081f43Ff2552140611465b7c5D73D6aa`](https://sepolia.basescan.org/address/0x9cFeEC33081f43Ff2552140611465b7c5D73D6aa) |
-| Swap and stake | [`0xb22c41A4E27dEC14684e3B3DA1D687f4eDF0Ff16`](https://sepolia.basescan.org/address/0xb22c41A4E27dEC14684e3B3DA1D687f4eDF0Ff16) |
+| Markets | [`0xe6Fc42316C5cC5AeDBc57e6038020Bd4B1959e41`](https://sepolia.basescan.org/address/0xe6Fc42316C5cC5AeDBc57e6038020Bd4B1959e41) |
+| Regatta | [`0x3116E6437f65A9Fb53296A93Bf27ef426028c524`](https://sepolia.basescan.org/address/0x3116E6437f65A9Fb53296A93Bf27ef426028c524) |
+| Swap and stake | [`0x8a92ab5bAB1B0094E610D0F4DCEe1c524F3d14BA`](https://sepolia.basescan.org/address/0x8a92ab5bAB1B0094E610D0F4DCEe1c524F3d14BA) |
 
 Function names, events and the public API are in the [manual for developers](https://foresail.adaptivesystems.dev/docs/developers).
 

@@ -66,16 +66,16 @@ If the site disappears, [one file on your own disk](https://github.com/adaptives
 
 | What | Source |
 |---|---|
-| Results | Chainlink feeds, read by the contract itself. On the test network BTC, ETH and LINK are Chainlink's own; for the other coins our keeper writes prices from several exchanges, checked against Chainlink |
+| Results | Our keeper writes the prices on the chain: live, from several exchanges, checked against Chainlink. The contracts read them there, and a written price never changes |
 | The boats on the water | Combined from several exchanges, every few seconds. The table shows the price on the chain beside it. Only that one decides |
 
 ## Contracts on Base Sepolia
 
 | | |
 |---|---|
-| Markets | [`0x3004750a9bf0e30BA4591B2992673202Faa055E1`](https://sepolia.basescan.org/address/0x3004750a9bf0e30BA4591B2992673202Faa055E1) |
-| Regatta | [`0x1AC9d11C7d8857c9431705B1A68539d791b98580`](https://sepolia.basescan.org/address/0x1AC9d11C7d8857c9431705B1A68539d791b98580) |
-| Swap and stake | [`0x8b7C9e66b4c60680E23EDc0a0E9e0360E286fe2f`](https://sepolia.basescan.org/address/0x8b7C9e66b4c60680E23EDc0a0E9e0360E286fe2f) |
+| Markets | [`0xF544e78631C47cf577DC7C2575016C80D6925F75`](https://sepolia.basescan.org/address/0xF544e78631C47cf577DC7C2575016C80D6925F75) |
+| Regatta | [`0x73A3E3805bE48e556bB516383370633A4aE202fA`](https://sepolia.basescan.org/address/0x73A3E3805bE48e556bB516383370633A4aE202fA) |
+| Swap and stake | [`0x09daC8d35058aF4206C13073AA0D43Afc4eba257`](https://sepolia.basescan.org/address/0x09daC8d35058aF4206C13073AA0D43Afc4eba257) |
 
 Function names, events and the public API are in the [manual for developers](https://foresail.adaptivesystems.dev/docs/developers).
 

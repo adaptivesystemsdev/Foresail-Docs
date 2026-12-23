@@ -40,8 +40,8 @@ backers share the pot. If nobody backed the winner, the pot becomes treasure for
 
 ## What is different here
 
-- **The picture is the data.** Each boat stands where its coin's real price change puts it. A coin without a price since the start says so and waits.
-- **Four currencies.** USDC, EURC, ETH and cbBTC. Each market has one; the race has a pot in each.
+- **The picture is the data.** Each boat stands where its coin's real price change puts it. A coin without a price since the start stays at the start line.
+- **One pot, pay with anything.** Everybody plays in the same USDC pot. Pay with EURC, ETH or cbBTC: it is swapped on Uniswap in the same transaction, with a floor you can see. We add nothing.
 - **Paid without asking.** Winnings and refunds are sent to the wallet that staked, usually within minutes. Anybody can send them, nobody can redirect them.
 - **Early wind.** A stake at the opening counts 1.5x when the losing pool is shared, falling to 1x at the close.
 - **Free calls.** Say which coin wins the next race with a signature: no money, no gas.
@@ -70,8 +70,9 @@ If the site disappears, [one file on your own disk](https://github.com/adaptives
 
 | | |
 |---|---|
-| Markets | [`0xf7A6f9B8802B44F3e9730cbc3579883F0893bD42`](https://sepolia.basescan.org/address/0xf7A6f9B8802B44F3e9730cbc3579883F0893bD42) |
-| Regatta | [`0xf3134dfAFb097B0a343c83A85df675f7512d9ef8`](https://sepolia.basescan.org/address/0xf3134dfAFb097B0a343c83A85df675f7512d9ef8) |
+| Markets | [`0x11F6Dd68De50997f12089D74F325D8e19F022Ad5`](https://sepolia.basescan.org/address/0x11F6Dd68De50997f12089D74F325D8e19F022Ad5) |
+| Regatta | [`0x9cFeEC33081f43Ff2552140611465b7c5D73D6aa`](https://sepolia.basescan.org/address/0x9cFeEC33081f43Ff2552140611465b7c5D73D6aa) |
+| Swap and stake | [`0xb22c41A4E27dEC14684e3B3DA1D687f4eDF0Ff16`](https://sepolia.basescan.org/address/0xb22c41A4E27dEC14684e3B3DA1D687f4eDF0Ff16) |
 
 Function names, events and the public API are in the [manual for developers](https://foresail.adaptivesystems.dev/docs/developers).
 

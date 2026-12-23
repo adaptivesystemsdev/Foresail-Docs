@@ -66,7 +66,7 @@ If the site disappears, [one file on your own disk](https://github.com/adaptives
 
 | What | Source |
 |---|---|
-| Results | Our keeper writes the prices on the chain: live, from several exchanges, checked against Chainlink. The contracts read them there, and a written price never changes |
+| Results | Live prices from several exchanges, checked against Chainlink and published on the chain by Foresail. The contracts read them there, and a published price never changes |
 | The boats on the water | Combined from several exchanges, every few seconds. The table shows the price on the chain beside it. Only that one decides |
 
 ## Contracts on Base Sepolia

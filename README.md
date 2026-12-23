@@ -7,7 +7,7 @@
 **Read the wind. Take a side.**
 
 Yes or no markets on crypto prices, and a daily race between coins.
-Chainlink decides, the contract pays, nobody can change the result.
+The price on the chain decides, the contract pays, nobody can change the result.
 
 <img alt="Live: status" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.adaptivesystems.dev%2Fapi%2Fbadge%2Fstatus&style=flat-square">
 <img alt="Live: block" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.adaptivesystems.dev%2Fapi%2Fbadge%2Fblock&style=flat-square">
@@ -66,8 +66,8 @@ If the site disappears, [one file on your own disk](https://github.com/adaptives
 
 | What | Source |
 |---|---|
-| Results | Chainlink feeds, read by the contract itself. On the test network BTC, ETH and LINK are Chainlink's own; for the other coins our keeper writes the middle price of three exchanges, checked against Chainlink on Base mainnet |
-| The boats on the water | The middle of Coinbase, Kraken and Binance, every few seconds. The table shows the price on the chain beside it. Only that one decides |
+| Results | Chainlink feeds, read by the contract itself. On the test network BTC, ETH and LINK are Chainlink's own; for the other coins our keeper writes prices from several exchanges, checked against Chainlink |
+| The boats on the water | Combined from several exchanges, every few seconds. The table shows the price on the chain beside it. Only that one decides |
 
 ## Contracts on Base Sepolia
 

@@ -22,7 +22,7 @@ The price on the chain decides, the contract pays, nobody can change the result.
 
 </div>
 
-<p align="center"><img src="img/home-day.png" alt="The home page by day: twelve boats, each in its coin's colours, race across turquoise water" width="100%"></p>
+<p align="center"><img src="img/home-day.png" alt="The home page by day: eleven boats, each in its coin's colours, race across turquoise water" width="100%"></p>
 <p align="center"><img src="img/home-night.png" alt="The same page at night, under stars and northern lights" width="49%"> <img src="img/market.png" alt="A market page: odds, the price against the line, and the stake panel" width="49%"></p>
 
 > [!NOTE]
@@ -35,8 +35,8 @@ takes the price on the chain. The winning side gets its stakes back and shares t
 
 <p align="center"><img src="img/maker.png" alt="Making a market: the past price, a funnel of typical moves and the price line to drag" width="100%"></p>
 
-**The Regatta.** Twelve coins race for 24 hours, every day from 16:00 UTC. All boats start at the same second, from zero, and stakes close before that. Wild coins carry a handicap, as in real regattas: distance is the coin's change measured
-against how far it usually moves in a day, ten miles for one usual day. The longest distance wins and its backers share the pot. If nobody backed the winner, the pot becomes treasure for the next race.
+**The Regatta.** Eleven large coins race for 24 hours, every day from 16:00 UTC. All boats start at the same second, from zero, and stakes close before that. When a price rises its boat
+sails ahead, when it falls the boat drifts back, and the highest percentage at the finish wins. The winner's backers share the pot. If nobody backed the winner, the pot becomes treasure for the next race.
 
 Watch it in 3D: follow any boat, look from above, or play the last hours again in seconds.
 
@@ -77,9 +77,9 @@ If the site disappears, [one file on your own disk](https://github.com/adaptives
 
 | | |
 |---|---|
-| Markets | [`0x2C9fBf091a61c74764A59811819B21619060d4b1`](https://sepolia.basescan.org/address/0x2C9fBf091a61c74764A59811819B21619060d4b1) |
-| Regatta | [`0xD808050101F3b34397ffC2F6b75d471c95B7Acf4`](https://sepolia.basescan.org/address/0xD808050101F3b34397ffC2F6b75d471c95B7Acf4) |
-| Swap and stake | [`0x1D0D5cAc85c2692B6496FEC9510747f00aBEdE77`](https://sepolia.basescan.org/address/0x1D0D5cAc85c2692B6496FEC9510747f00aBEdE77) |
+| Markets | [`0xA220E2495F579400700c3be34AAc7b55bd8750f2`](https://sepolia.basescan.org/address/0xA220E2495F579400700c3be34AAc7b55bd8750f2) |
+| Regatta | [`0x3CAF6F4376935291227fc7C1c54125E0d8298Bbc`](https://sepolia.basescan.org/address/0x3CAF6F4376935291227fc7C1c54125E0d8298Bbc) |
+| Swap and stake | [`0x9521726307B5814514aacca6123117FC093636D0`](https://sepolia.basescan.org/address/0x9521726307B5814514aacca6123117FC093636D0) |
 
 Function names, events and the public API are in the [manual for developers](https://foresail.adaptivesystems.dev/docs/developers).
 

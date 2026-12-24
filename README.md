@@ -7,7 +7,7 @@
 **Read the wind. Take a side.**
 
 Prediction markets on crypto prices, and a daily race between coins.
-The price on the chain decides, the contract pays, nobody can change the result.
+The price on the chain decides, and the contract pays.
 
 <img alt="Live: status" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fstatus&style=flat-square">
 <img alt="Live: block" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fblock&style=flat-square">
@@ -61,9 +61,10 @@ Watch it in 3D: follow any boat, look from above, or play the last hours again i
 | Settle with the one valid price | yes | **yes** |
 | Stop payouts or refunds | **no** | no |
 | Take money out of a pool | **no** | only the wallet that staked |
-| Pause new stakes, limit pools, change fees for *new* markets (5% at most) | yes | no |
+| Pause new stakes, limit pools, take a coin out, change fees for *new* markets (5% at most) | yes | no |
 
-The contracts cannot be upgraded. If a price feed dies, everybody can take their stake back three days after the end.
+The contracts cannot be upgraded. An old price never decides: a market without a fresh one has no result, and everybody can take their stake back three days after the end. In a race the boat
+without a fresh price drops out, its backers are refunded, and the others race on.
 If the site disappears, [one file on your own disk](https://github.com/adaptivesystemsdev/Foresail-Emergency) gets your money out.
 
 ## Where the prices come from
@@ -77,9 +78,9 @@ If the site disappears, [one file on your own disk](https://github.com/adaptives
 
 | | |
 |---|---|
-| Markets | [`0xA220E2495F579400700c3be34AAc7b55bd8750f2`](https://sepolia.basescan.org/address/0xA220E2495F579400700c3be34AAc7b55bd8750f2) |
-| Regatta | [`0x3CAF6F4376935291227fc7C1c54125E0d8298Bbc`](https://sepolia.basescan.org/address/0x3CAF6F4376935291227fc7C1c54125E0d8298Bbc) |
-| Swap and stake | [`0x9521726307B5814514aacca6123117FC093636D0`](https://sepolia.basescan.org/address/0x9521726307B5814514aacca6123117FC093636D0) |
+| Markets | [`0xfAD74E6aDa0B7c14c0b0F756C53c802b89a6062c`](https://sepolia.basescan.org/address/0xfAD74E6aDa0B7c14c0b0F756C53c802b89a6062c) |
+| Regatta | [`0xc491d45bf6c024139EC0d6d78eb556d883269D81`](https://sepolia.basescan.org/address/0xc491d45bf6c024139EC0d6d78eb556d883269D81) |
+| Swap and stake | [`0x8F797E2A1Ea590294ec0183de8764185796Dd26F`](https://sepolia.basescan.org/address/0x8F797E2A1Ea590294ec0183de8764185796Dd26F) |
 
 Function names, events and the public API are in the [manual for developers](https://foresail.xyz/docs/developers).
 

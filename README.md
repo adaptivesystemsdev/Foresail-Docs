@@ -6,19 +6,19 @@
 
 **Read the wind. Take a side.**
 
-Yes or no markets on crypto prices, and a daily race between coins.
+Prediction markets on crypto prices, and a daily race between coins.
 The price on the chain decides, the contract pays, nobody can change the result.
 
-<img alt="Live: status" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.adaptivesystems.dev%2Fapi%2Fbadge%2Fstatus&style=flat-square">
-<img alt="Live: block" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.adaptivesystems.dev%2Fapi%2Fbadge%2Fblock&style=flat-square">
-<img alt="Live: markets" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.adaptivesystems.dev%2Fapi%2Fbadge%2Fmarkets&style=flat-square">
-<img alt="Live: staked" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.adaptivesystems.dev%2Fapi%2Fbadge%2Fstaked&style=flat-square">
-<img alt="Live: held" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.adaptivesystems.dev%2Fapi%2Fbadge%2Fheld&style=flat-square">
-<img alt="Live: wallets" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.adaptivesystems.dev%2Fapi%2Fbadge%2Fwallets&style=flat-square">
+<img alt="Live: status" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fstatus&style=flat-square">
+<img alt="Live: block" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fblock&style=flat-square">
+<img alt="Live: markets" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fmarkets&style=flat-square">
+<img alt="Live: staked" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fstaked&style=flat-square">
+<img alt="Live: held" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fheld&style=flat-square">
+<img alt="Live: wallets" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fwallets&style=flat-square">
 
 <sub>These are live: read from the chain by the site, a few minutes old at most.</sub>
 
-**[Play on the test network](https://foresail.adaptivesystems.dev)** · [Status](https://foresail.adaptivesystems.dev/status) · [Manual](https://foresail.adaptivesystems.dev/docs) · [The way out](https://adaptivesystemsdev.github.io/Foresail-Emergency/)
+**[Play on the test network](https://foresail.xyz)** · [Status](https://foresail.xyz/status) · [Manual](https://foresail.xyz/docs) · [The way out](https://adaptivesystemsdev.github.io/Foresail-Emergency/)
 
 </div>
 
@@ -81,6 +81,6 @@ If the site disappears, [one file on your own disk](https://github.com/adaptives
 | Regatta | [`0x3CAF6F4376935291227fc7C1c54125E0d8298Bbc`](https://sepolia.basescan.org/address/0x3CAF6F4376935291227fc7C1c54125E0d8298Bbc) |
 | Swap and stake | [`0x9521726307B5814514aacca6123117FC093636D0`](https://sepolia.basescan.org/address/0x9521726307B5814514aacca6123117FC093636D0) |
 
-Function names, events and the public API are in the [manual for developers](https://foresail.adaptivesystems.dev/docs/developers).
+Function names, events and the public API are in the [manual for developers](https://foresail.xyz/docs/developers).
 
 <div align="center"><sub>Stake only what you can afford to lose. © Foresail. All rights reserved.</sub></div>

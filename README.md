@@ -48,7 +48,7 @@ Watch it in 3D: follow any boat, look from above, or play the last hours again i
 - **No obvious questions.** "BTC above a million in ten minutes?" is refused by the contract: the price must be within twice the coin's typical move for the time left. The same is asked at every stake, so nobody can join the sure side late.
 - **One pot, pay with anything.** Everybody plays in the same USDC pot. Pay with EURC, ETH or cbBTC: it is swapped on Uniswap in the same transaction, with a floor you can see. We add nothing.
 - **Paid without asking.** Winnings and refunds are sent to the wallet that staked, usually within minutes. Anybody can send them, nobody can redirect them.
-- **No network fee, no app.** Make a wallet with your fingerprint or face (Coinbase Wallet) and we pay the network fee. Approval and stake are one confirmation. Ordinary wallets work as always and pay their own fee.
+- **No app needed.** Make a wallet with your fingerprint or face (Coinbase Wallet); on the test network we pay its network fee. Approval and stake are one confirmation. Ordinary wallets work as always and pay their own fee.
 - **One dollar cannot take a big pot.** A side wins at most 30 times what it staked together; what the losers held beyond that goes back to them without a fee.
 - **Early wind.** A stake at the opening counts 1.5x when the losing pool is shared, falling to 1x at the close.
 - **Free calls.** Say which coin wins the next race with a signature: no money, no gas.

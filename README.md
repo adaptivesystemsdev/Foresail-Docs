@@ -1,13 +1,21 @@
 <div align="center">
 
-<img src="img/logo-mark.svg" width="96" alt="Foresail: a boat with a green and a red sail">
-
-# Foresail
+```
+                    |\            ███████╗ ██████╗ ██████╗ ███████╗███████╗ █████╗ ██╗██╗
+              /|    | \           ██╔════╝██╔═══██╗██╔══██╗██╔════╝██╔════╝██╔══██╗██║██║
+             / |    |  \          █████╗  ██║   ██║██████╔╝█████╗  ███████╗███████║██║██║
+            /  |    |   \         ██╔══╝  ██║   ██║██╔══██╗██╔══╝  ╚════██║██╔══██║██║██║
+           /NO |    |YES \        ██║     ╚██████╔╝██║  ██║███████╗███████║██║  ██║██║███████╗
+          /____|    |_____\       ╚═╝      ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝╚══════╝
+         ____________________
+         \__________________/          question ─▶ two pools ─▶ one price ─▶ paid      on Base
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
 
 **Read the wind. Take a side.**
 
-Prediction markets on crypto prices, and a daily race between coins.
-The price on the chain decides, and the contract pays.
+Prediction markets on crypto prices, and a daily 24-hour race between eleven coins.
+A price on the chain decides, the contract pays, and nobody picks a result.
 
 <img alt="Live: status" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fstatus&style=flat-square">
 <img alt="Live: block" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fblock&style=flat-square">
@@ -27,6 +35,34 @@ The price on the chain decides, and the contract pays.
 
 > [!NOTE]
 > **Test network.** Everything runs on Base Sepolia with worthless test money. Mainnet comes only after an outside audit.
+
+## In 30 seconds
+
+```
+ "BTC above 90,000 in a week"
+        │   code words the question, so the same question is always the same pool
+        ▼
+  Will BTC be above $90,000 on 31 Dec 2026, 17:00 UTC?
+        │
+        ├── YES   100 USDC ───┐    pay with USDC, EURC, ETH or cbBTC:
+        └── NO    200 USDC ───┤    one USDC pot, swapped on the way in
+                              ▼
+             last price on the chain at or before 17:00:00
+                              │
+              above ──────────┴────────── not above
+                │                             │
+    YES gets its 100 back             NO gets its 200 back
+    + 194 of the other side           + 97 of the other side
+                │                             │
+                └───────────┬─────────────────┘
+                            ▼
+            3% of the losing side only:  ⅓ opener · ⅔ treasury
+            sent to every wallet by itself, seconds to minutes later
+```
+
+- **Nobody picks a result.** Anybody can settle. The caller names a price round, and the contract proves that it is the only right one.
+- **Your money always comes out.** The owner can pause new stakes, never results, claims or refunds. No proxy, no upgrade, no "withdraw all".
+- **No house.** Players stake against each other. We earn a fee when somebody wins, and nothing on a refund.
 
 ## Two games
 
@@ -50,8 +86,32 @@ Watch it in 3D: follow any boat, look from above, or play the last hours again i
 - **Paid without asking.** Winnings and refunds are sent to the wallet that staked, usually within minutes. Anybody can send them, nobody can redirect them.
 - **No app needed.** Make a wallet with your fingerprint or face (Coinbase Wallet); on the test network we pay its network fee. Approval and stake are one confirmation. Ordinary wallets work as always and pay their own fee.
 - **One dollar cannot take a big pot.** A side wins at most 30 times what it staked together; what the losers held beyond that goes back to them without a fee.
+- **Drawings that count.** The [manual](https://foresail.xyz/docs) lets you move a market's money, its end and its time, and does the contract's own sums.
 - **Early wind.** A stake at the opening counts 1.5x when the losing pool is shared, falling to 1x at the close.
 - **Free calls.** Say which coin wins the next race with a signature: no money, no gas.
+
+## The sums
+
+```
+ weight   = stake × (1 + ½ × time left ÷ staking time)      1.5x at the opening … 1x at the close
+ at risk  = min(losing pool, 30 × winning pool)             the rest goes back to the losers, free
+ fee      = 3% × at risk
+ winner   = stake + (at risk − fee) × weight ÷ Σ weights of the winning side
+ loser    = stake × (losing pool − at risk) ÷ losing pool   mostly 0
+```
+
+## Which price decides
+
+```
+   round 41        round 42                 end                round 43
+ ─────●───────────────●──────────────────────┃────────────────────●──────▶ time
+                      ▲
+      settle(id, 42)  ✔ published before the end, and 43 after it
+      settle(id, 41)  ✘ 42 was also in time
+      settle(id, 43)  ✘ too late
+```
+
+Anybody may bring the round number. The contract looks at the neighbouring round and accepts exactly one.
 
 ## Who can do what
 
@@ -78,9 +138,18 @@ If the site disappears, [one file on your own disk](https://github.com/adaptives
 
 | | |
 |---|---|
-| Markets | [`0xfAD74E6aDa0B7c14c0b0F756C53c802b89a6062c`](https://sepolia.basescan.org/address/0xfAD74E6aDa0B7c14c0b0F756C53c802b89a6062c) |
-| Regatta | [`0xc491d45bf6c024139EC0d6d78eb556d883269D81`](https://sepolia.basescan.org/address/0xc491d45bf6c024139EC0d6d78eb556d883269D81) |
-| Swap and stake | [`0x8F797E2A1Ea590294ec0183de8764185796Dd26F`](https://sepolia.basescan.org/address/0x8F797E2A1Ea590294ec0183de8764185796Dd26F) |
+| Markets | [`0x9fDB1E06B98C58C8C9a0e7dB3eBF56989C58d17A`](https://sepolia.basescan.org/address/0x9fDB1E06B98C58C8C9a0e7dB3eBF56989C58d17A) |
+| Regatta | [`0xcB5BA1598380d8FeD591BEf0fbfe976C5dbb58e2`](https://sepolia.basescan.org/address/0xcB5BA1598380d8FeD591BEf0fbfe976C5dbb58e2) |
+| Swap and stake | [`0xB8Eea99e0954E568D7B33d177B9C0c1aCf9A31Dd`](https://sepolia.basescan.org/address/0xB8Eea99e0954E568D7B33d177B9C0c1aCf9A31Dd) |
+
+Try it without a wallet:
+
+```sh
+curl -s https://foresail.xyz/api/race            # the race on the water, every boat
+curl -s "https://foresail.xyz/api/markets?group=open"
+curl -sN https://foresail.xyz/api/live           # stakes and results as they happen
+curl -s https://foresail.xyz/llms-full.txt       # the whole manual as text
+```
 
 Function names, events and the public API are in the [manual for developers](https://foresail.xyz/docs/developers).
 

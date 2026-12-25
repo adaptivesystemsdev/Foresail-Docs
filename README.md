@@ -15,7 +15,7 @@
 **Read the wind. Take a side.**
 
 Prediction markets on crypto prices, and a daily 24-hour race between eleven coins.
-A price on the chain decides, the contract pays, and nobody picks a result.
+Permissionless: anybody can open a market, bring its result and send the payouts. A price on the chain decides, and the contract pays.
 
 <img alt="Live: status" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fstatus&style=flat-square">
 <img alt="Live: block" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fblock&style=flat-square">
@@ -39,10 +39,10 @@ A price on the chain decides, the contract pays, and nobody picks a result.
 ## In 30 seconds
 
 ```
- "BTC above 90,000 in a week"
+ "BTC above 52,000 in a week"
         │   code words the question, so the same question is always the same pool
         ▼
-  Will BTC be above $90,000 on 31 Dec 2026, 17:00 UTC?
+  Will BTC be above $52,000 on 31 Dec 2026, 17:00 UTC?
         │
         ├── YES   100 USDC ───┐    pay with USDC, EURC, ETH or cbBTC:
         └── NO    200 USDC ───┤    one USDC pot, swapped on the way in
@@ -60,8 +60,8 @@ A price on the chain decides, the contract pays, and nobody picks a result.
             sent to every wallet by itself, seconds to minutes later
 ```
 
-- **Nobody picks a result.** Anybody can settle. The caller names a price round, and the contract proves that it is the only right one.
-- **Your money always comes out.** The owner can pause new stakes, never results, claims or refunds. No proxy, no upgrade, no "withdraw all".
+- **Anybody can settle, and nobody can choose the round.** The caller names a price round, and the contract proves that it is the only right one.
+- **We cannot block your payout.** A stake stays in until the market ends. Then you get your winnings, or a refund if there is no result: without a fresh price that takes three more days. The owner can pause new stakes, never results, claims or refunds. No proxy, no upgrade, no "withdraw all".
 - **No house.** Players stake against each other. We earn a fee when somebody wins, and nothing on a refund.
 
 ## Two games
@@ -129,22 +129,55 @@ Anybody may bring the round number. The contract looks at the neighbouring round
 
 | | Owner | Anyone |
 |---|---|---|
-| Pick or change a result | **no** | no |
-| Settle with the one valid price | yes | **yes** |
+| Change a result, or choose which price round counts | **no** | no |
+| Open a market | yes | **yes** |
+| Publish the prices that results are read from | yes, through Foresail's own program | no |
+| Settle with the one valid price, send payouts | yes | **yes** |
 | Stop payouts or refunds | **no** | no |
 | Take money out of a pool | **no** | only the wallet that staked |
 | Pause new stakes, limit pools, take a coin out, change fees for *new* markets (5% at most) | yes | no |
 
-The contracts cannot be upgraded. An old price never decides: a market without a fresh one has no result, and everybody can take their stake back three days after the end. In a race the boat
+The contracts cannot be upgraded. For the prices you rely on Foresail: the check against Chainlink is done by our program, not by the contract. An old price never decides: a market without a fresh one has no result, and everybody can take their stake back three days after the end. In a race the boat
 without a fresh price drops out, its backers are refunded, and the others race on.
 If the site disappears, [one file on your own disk](https://github.com/adaptivesystemsdev/Foresail-Emergency) gets your money out.
 
-## Where the prices come from
+## The keeper: from six exchanges to one price
 
-| What | Source |
+The slowest part of an on-chain market is its price. On Base, Chainlink writes most of our coins after a move of 0.5% or once a day, so a daily race would stand still for hours.
+So we built a keeper: a small program that listens to six large exchanges, works out one price per coin, and writes it on the chain just before it counts.
+
+```
+  six exchanges, each asked in its own time
+   │     │     │     │     │     │
+   ●     ●     ●     ○     ●     ✕        ○ answers, but stands still    ✕ no answer in time
+   └─────┴─────┴──┬────────┘              both are left out, and come back by themselves
+                  ▼
+     dollars        prices in USDT are put right by what a USDT costs in dollars
+                  ▼
+     strays out     an order book with a wide gap, or a price far from the middle, does not count
+                  ▼
+     median         not the average: one exchange that is off cannot pull it along
+                  ▼
+     check          compared with Chainlink on Base mainnet; the fewer sources agree, the less room
+                  ▼
+     write          about 120, 25, 9 and 4 seconds before a start or an end, or nothing at all
+```
+
+| When this happens | the keeper does this |
 |---|---|
-| Results | Live prices from several exchanges, checked against Chainlink and published on the chain by Foresail. The contracts read them there, and a published price never changes |
-| The boats on the water | Combined from several exchanges, every few seconds. A source that stops moving is left out until it is live again. The table shows the price on the chain beside it. Only that one decides |
+| An exchange hangs | It holds up nobody. The others count until it answers again |
+| An exchange repeats old prices | No price moved for 15 seconds: left out until it moves again |
+| No majority of them agrees | They give no price. Chainlink's stands in if it is minutes old at most, otherwise nothing is written |
+| A transaction hangs | After six seconds it is sent again with a higher fee and the newest price. Only one of the two can count |
+| A node hangs or falls behind | Each transaction goes to several nodes at once, and the slow one goes to the end of the line |
+| A deciding moment is near | Results and payouts wait, so that nothing stands in a price's way |
+| Nobody is playing | Hardly any writes: prices are written for races, markets and stakes, so a quiet day costs almost nothing |
+
+Seen live on 25 December 2026: last price 4 seconds before a market's end, result 1 second after it, winner paid after 13. [Status](https://foresail.xyz/status) shows how many sources are live,
+each coin's distance to Chainlink, and how old the price behind each of the last results was.
+
+**What you trust.** Foresail runs this keeper, and the steps above are in its code, not in the contract. A price on the chain can never be changed, and the contract proves which one decides, but that the price is honest and in time
+depends on us. If none comes, a market is refunded.
 
 ## Contracts on Base Sepolia
 

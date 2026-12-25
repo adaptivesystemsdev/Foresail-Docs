@@ -76,6 +76,11 @@ sails ahead, when it falls the boat drifts back, and the highest percentage at t
 
 Watch it in 3D: follow any boat, look from above, or play the last hours again in seconds.
 
+**The wind** is the whole market: what the coin in the middle of the fleet did in the last hour. When it rose the wind comes from behind, when it fell it comes from ahead, and the arrows say how strong it is, from calm to storm.
+The flags, the streaks in the air and the spray follow it. It pushes all boats alike, so it does not pick the winner, and it is not a forecast.
+
+<p align="center"><img src="img/race-table.webp" alt="The race in figures: the wind over it with its arrows, and a table with a bar, both prices and the change of each boat" width="100%"></p>
+
 ## A look around
 
 | | |
@@ -92,7 +97,7 @@ Watch it in 3D: follow any boat, look from above, or play the last hours again i
 
 ## What is different here
 
-- **The picture is the data.** Each boat stands where its coin's real price change puts it. The front sail is green when the coin is up and red when it is down.
+- **The picture is the data.** Each boat stands where its coin's real price change puts it. The front sail is green when the coin is up and red when it is down, and it grows with the change. The flags show the wind of the whole market.
 - **No obvious questions.** "BTC above a million in ten minutes?" is refused by the contract: the price must be within twice the coin's typical move for the time left. The same is asked at every stake, so nobody can join the sure side late.
 - **One pot, pay with anything.** Everybody plays in the same USDC pot. Pay with EURC, ETH or cbBTC: it is swapped on Uniswap in the same transaction, with a floor you can see. We add nothing.
 - **Paid without asking.** Winnings and refunds are sent to the wallet that staked, usually within minutes. Anybody can send them, nobody can redirect them.

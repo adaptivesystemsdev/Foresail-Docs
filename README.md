@@ -30,8 +30,8 @@ A price on the chain decides, the contract pays, and nobody picks a result.
 
 </div>
 
-<p align="center"><img src="img/home-day.png" alt="The home page by day: eleven boats, each in its coin's colours, race across turquoise water" width="100%"></p>
-<p align="center"><img src="img/home-night.png" alt="The same page at night, under stars and northern lights" width="49%"> <img src="img/market.png" alt="A market page: odds, the price against the line, and the stake panel" width="49%"></p>
+<p align="center"><img src="img/home-day.webp" alt="The home page by day: eleven boats, each in its coin's colours, race across turquoise water" width="100%"></p>
+<p align="center"><img src="img/home-night.webp" alt="The same page at night, under stars and northern lights" width="49%"> <img src="img/regatta.webp" alt="The Regatta: the race on the water and its standings" width="49%"></p>
 
 > [!NOTE]
 > **Test network.** Everything runs on Base Sepolia with worthless test money. Mainnet comes only after an outside audit.
@@ -69,14 +69,26 @@ A price on the chain decides, the contract pays, and nobody picks a result.
 **Markets.** Pick a coin, a price and a time: "Will BTC be above $49,600 on 30 Dec 2026, 13:00 UTC?" Stake on yes or no. At that moment the contract
 takes the price on the chain. The winning side gets its stakes back and shares the losing pool, minus 3%.
 
-<p align="center"><img src="img/maker.png" alt="Making a market: the past price, a funnel of typical moves and the price line to drag" width="100%"></p>
+<p align="center"><img src="img/maker.webp" alt="Making a market: the past price, a funnel of typical moves and the price line to drag" width="100%"></p>
 
 **The Regatta.** Eleven large coins race for 24 hours, every day from 16:00 UTC. All boats start at the same second, from zero, and stakes close before that. When a price rises its boat
 sails ahead, when it falls the boat drifts back, and the highest percentage at the finish wins. The winner's backers share the pot. If nobody backed the winner, the pot becomes treasure for the next race.
 
 Watch it in 3D: follow any boat, look from above, or play the last hours again in seconds.
 
-<p align="center"><img src="img/regatta.png" alt="The Regatta: the race, its standings and the panel to back a boat" width="100%"></p>
+## A look around
+
+| | |
+|---|---|
+| **Markets.** Every open question, the odds as two sails, and what is in the pool<br><img src="img/markets.webp" alt="The list of open markets with their odds, pools and closing times"> | **One market.** The price against the line, and what you get back if you are right<br><img src="img/market.webp" alt="A market page: odds, the price against the line, and the stake panel"> |
+| **The race from above.** Each line in the water is half a percent<br><img src="img/regatta-above.webp" alt="The Regatta from above: eleven boats between the lines of percent"> | **Follow a boat.** The leader flies the yellow spinnaker<br><img src="img/regatta-leader.webp" alt="The camera behind the leading boat, with its price now and at the start"> |
+| **My stakes.** What you hold, and how it would end right now<br><img src="img/mine.webp" alt="My stakes: what is in play, how each market stands and what it would pay"> | **Knots and ranks.** A record of being right; the size of a stake does not count<br><img src="img/ranks.webp" alt="The manual on knots, ranks and badges, with a slider that counts knots"> |
+| **Status.** Live sources, every coin's price, how fast the last results came<br><img src="img/status.webp" alt="The status page: network, indexer, prices, stakes, results and keeper, all working"> | **Manual.** With drawings that do the contract's own sums<br><img src="img/docs.webp" alt="The manual's first page with its chapters and a moving drawing"> |
+| **Connect.** A browser wallet, or one made with your fingerprint or face<br><img src="img/wallets.webp" alt="The list of wallets to connect with"> | **The way out.** Your money without our server<br><img src="img/exit.webp" alt="The way out: everything the contracts hold for a wallet, and one file to save"> |
+
+**On a phone**
+
+<p align="center"><img src="img/phone-home.webp" alt="The home page on a phone" width="24%"> <img src="img/phone-regatta.webp" alt="The race on a phone" width="24%"> <img src="img/phone-market.webp" alt="A market on a phone" width="24%"> <img src="img/phone-mine.webp" alt="My stakes on a phone" width="24%"></p>
 
 ## What is different here
 
@@ -84,7 +96,7 @@ Watch it in 3D: follow any boat, look from above, or play the last hours again i
 - **No obvious questions.** "BTC above a million in ten minutes?" is refused by the contract: the price must be within twice the coin's typical move for the time left. The same is asked at every stake, so nobody can join the sure side late.
 - **One pot, pay with anything.** Everybody plays in the same USDC pot. Pay with EURC, ETH or cbBTC: it is swapped on Uniswap in the same transaction, with a floor you can see. We add nothing.
 - **Paid without asking.** Winnings and refunds are sent to the wallet that staked, usually within minutes. Anybody can send them, nobody can redirect them.
-- **No app needed.** Make a wallet with your fingerprint or face (Coinbase Wallet); on the test network we pay its network fee. Approval and stake are one confirmation. Ordinary wallets work as always and pay their own fee.
+- **No app needed.** Make a wallet with your fingerprint or face (Coinbase Wallet): approval and stake are one confirmation. Ordinary wallets work as always. The network fee is a fraction of a cent.
 - **One dollar cannot take a big pot.** A side wins at most 30 times what it staked together; what the losers held beyond that goes back to them without a fee.
 - **Drawings that count.** The [manual](https://foresail.xyz/docs) lets you move a market's money, its end and its time, and does the contract's own sums.
 - **Early wind.** A stake at the opening counts 1.5x when the losing pool is shared, falling to 1x at the close.
@@ -132,7 +144,7 @@ If the site disappears, [one file on your own disk](https://github.com/adaptives
 | What | Source |
 |---|---|
 | Results | Live prices from several exchanges, checked against Chainlink and published on the chain by Foresail. The contracts read them there, and a published price never changes |
-| The boats on the water | Combined from several exchanges, every few seconds. The table shows the price on the chain beside it. Only that one decides |
+| The boats on the water | Combined from several exchanges, every few seconds. A source that stops moving is left out until it is live again. The table shows the price on the chain beside it. Only that one decides |
 
 ## Contracts on Base Sepolia
 

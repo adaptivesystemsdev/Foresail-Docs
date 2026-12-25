@@ -183,9 +183,12 @@ depends on us. If none comes, a market is refunded.
 
 | | |
 |---|---|
-| Markets | [`0x9fDB1E06B98C58C8C9a0e7dB3eBF56989C58d17A`](https://sepolia.basescan.org/address/0x9fDB1E06B98C58C8C9a0e7dB3eBF56989C58d17A) |
-| Regatta | [`0xcB5BA1598380d8FeD591BEf0fbfe976C5dbb58e2`](https://sepolia.basescan.org/address/0xcB5BA1598380d8FeD591BEf0fbfe976C5dbb58e2) |
-| Swap and stake | [`0xB8Eea99e0954E568D7B33d177B9C0c1aCf9A31Dd`](https://sepolia.basescan.org/address/0xB8Eea99e0954E568D7B33d177B9C0c1aCf9A31Dd) |
+| Markets | [`0x9fDB1E06B98C58C8C9a0e7dB3eBF56989C58d17A`](https://sepolia.basescan.org/address/0x9fDB1E06B98C58C8C9a0e7dB3eBF56989C58d17A) · [source](https://repo.sourcify.dev/84532/0x9fDB1E06B98C58C8C9a0e7dB3eBF56989C58d17A) |
+| Regatta | [`0xcB5BA1598380d8FeD591BEf0fbfe976C5dbb58e2`](https://sepolia.basescan.org/address/0xcB5BA1598380d8FeD591BEf0fbfe976C5dbb58e2) · [source](https://repo.sourcify.dev/84532/0xcB5BA1598380d8FeD591BEf0fbfe976C5dbb58e2) |
+| Swap and stake | [`0xB8Eea99e0954E568D7B33d177B9C0c1aCf9A31Dd`](https://sepolia.basescan.org/address/0xB8Eea99e0954E568D7B33d177B9C0c1aCf9A31Dd) · [source](https://repo.sourcify.dev/84532/0xB8Eea99e0954E568D7B33d177B9C0c1aCf9A31Dd) |
+| Price feeds, written by our keeper | [`0x18F8…6422`](https://repo.sourcify.dev/84532/0x18F88981e0470977816e69d413df4FB944C26422) · [`0xD57D…207F`](https://repo.sourcify.dev/84532/0xD57D533590856E289d32b8f05B6687F2FB19207F) · [`0x5c49…a3bb`](https://repo.sourcify.dev/84532/0x5c4997fF449B7796BFD3eD461F8Fe80b81CEa3bb) · [`0xcc92…45d1`](https://repo.sourcify.dev/84532/0xcc92aBb18F1aFCacBE274993FDFc486e2DaE45d1) |
+
+The source of all of them is verified on Sourcify as an exact match with what runs on the chain. Older comments in it say that Chainlink settles the markets. The contracts read any feed with Chainlink's interface, and here those feeds are ours.
 
 Try it without a wallet:
 

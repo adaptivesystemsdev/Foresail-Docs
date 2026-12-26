@@ -14,7 +14,7 @@
 
 **Read the wind. Take a side.**
 
-Prediction markets on crypto prices, and a daily 24-hour race between thirteen coins.
+Prediction markets on crypto prices, and a daily 24-hour race between eleven coins.
 Permissionless: anybody can open a market, bring its result and send the payouts. A price on the chain decides, and the contract pays.
 
 <img alt="Live: status" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fstatus&style=flat-square">
@@ -71,7 +71,7 @@ takes the price on the chain. The winning side gets its stakes back and shares t
 
 <p align="center"><img src="img/maker.webp" alt="Making a market: the past price, a funnel of typical moves and the price line to drag" width="100%"></p>
 
-**The Regatta.** Thirteen coins race for 24 hours, every day from 16:00 UTC. All boats start at the same second, from zero, and stakes close before that. When a price rises its boat
+**The Regatta.** Eleven coins race for 24 hours, every day from 16:00 UTC. All boats start at the same second, from zero, and stakes close before that. When a price rises its boat
 sails ahead, when it falls the boat drifts back, and the first boat home that somebody backed wins. Its backers share the pot. A stake never moves to a later race.
 
 Watch it in 3D: follow any boat, look from above, or play the last hours again in seconds.
@@ -79,7 +79,7 @@ Watch it in 3D: follow any boat, look from above, or play the last hours again i
 **The chest.** Anybody can put a gift on the next race, or spread it over three or seven, in USDC, ETH, EURC or cbBTC. It floats ahead of the leader under the giver's flag, and the winning backers get it on top of the pot, without a fee.
 What they cannot win, because of the limit of 30 times, goes on to a later race. The site shows what a gift does to the odds.
 
-**Every race can be sailed again.** The last hundred each keep [a page of their own](https://foresail.xyz/regatta/20812): 24 hours in as many seconds, with the chart, every change of the lead, the result, and what became of the bets.
+**Every race can be sailed again.** The last hundred each keep [a page of their own](https://foresail.xyz/regatta): 24 hours in as many seconds, with the chart, every change of the lead, the result, and what became of the bets.
 
 <p align="center"><img src="img/race-again.webp" alt="A finished race with its own page: the boats at the finish, the chest, the standings, and a button to watch the race again" width="100%"></p>
 
@@ -180,6 +180,7 @@ So we built a keeper: a small program that listens to six large exchanges, works
 | An exchange hangs | It holds up nobody. The others count until it answers again |
 | An exchange repeats old prices | No price moved for 15 seconds: left out until it moves again |
 | No majority of them agrees | They give no price. Chainlink's stands in if it is minutes old at most, otherwise nothing is written |
+| None of them answers for minutes | Chainlink's newest price brings the open bets to their end, even if it is hours old: it writes when a price has moved by half a percent, so its silence means that little has. It is never the starting line of an up or down market, and the site takes no new stakes on a coin while nobody says what it costs |
 | A transaction hangs | After six seconds it is sent again with a higher fee and the newest price. Only one of the two can count |
 | A node hangs or falls behind | Each transaction goes to several nodes at once, and the slow one goes to the end of the line |
 | A deciding moment is near | Results and payouts wait, so that nothing stands in a price's way |
@@ -195,10 +196,10 @@ depends on us. If none comes, a market is refunded.
 
 | | |
 |---|---|
-| Markets | [`0xB3E1c647aA615821018DB6d616c0F8b9A4207597`](https://sepolia.basescan.org/address/0xB3E1c647aA615821018DB6d616c0F8b9A4207597) · [source](https://repo.sourcify.dev/84532/0xB3E1c647aA615821018DB6d616c0F8b9A4207597) |
-| Regatta | [`0xf41c3fdD9C2Cf7610a1817A773ac60fa03F72bfa`](https://sepolia.basescan.org/address/0xf41c3fdD9C2Cf7610a1817A773ac60fa03F72bfa) · [source](https://repo.sourcify.dev/84532/0xf41c3fdD9C2Cf7610a1817A773ac60fa03F72bfa) |
-| Swap and stake | [`0x0c248870029CF480aa7d539CbE9a462c3B1f41d1`](https://sepolia.basescan.org/address/0x0c248870029CF480aa7d539CbE9a462c3B1f41d1) · [source](https://repo.sourcify.dev/84532/0x0c248870029CF480aa7d539CbE9a462c3B1f41d1) |
-| Price feeds, written by our keeper | [`0x6067DB3964ede2446a651aeB41Ea4d350822e92F`](https://sepolia.basescan.org/address/0x6067DB3964ede2446a651aeB41Ea4d350822e92F) · [source](https://repo.sourcify.dev/84532/0x6067DB3964ede2446a651aeB41Ea4d350822e92F) |
+| Markets | [`0xa76cf688820cb95Ac5219E4cF8110f55d56C4e4a`](https://sepolia.basescan.org/address/0xa76cf688820cb95Ac5219E4cF8110f55d56C4e4a) · [source](https://repo.sourcify.dev/84532/0xa76cf688820cb95Ac5219E4cF8110f55d56C4e4a) |
+| Regatta | [`0x9A35A621018c3663c117ceF38CeBB79660E76942`](https://sepolia.basescan.org/address/0x9A35A621018c3663c117ceF38CeBB79660E76942) · [source](https://repo.sourcify.dev/84532/0x9A35A621018c3663c117ceF38CeBB79660E76942) |
+| Swap and stake | [`0x3c903720e6e92205C2a4E144FcceF8d765E2E6Db`](https://sepolia.basescan.org/address/0x3c903720e6e92205C2a4E144FcceF8d765E2E6Db) · [source](https://repo.sourcify.dev/84532/0x3c903720e6e92205C2a4E144FcceF8d765E2E6Db) |
+| Price feeds, written by our keeper | [`0x3003Bd4f53b6826020Df160d032c90aC981d96c4`](https://sepolia.basescan.org/address/0x3003Bd4f53b6826020Df160d032c90aC981d96c4) · [source](https://repo.sourcify.dev/84532/0x3003Bd4f53b6826020Df160d032c90aC981d96c4) |
 
 The source of all of them is verified on Sourcify as an exact match with what runs on the chain. The contracts read any feed with Chainlink's interface, and here those feeds are ours.
 

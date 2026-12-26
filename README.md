@@ -79,6 +79,7 @@ Watch it in 3D: follow any boat, look from above, or play the last hours again i
 
 **The rolling chest.** When a race is finished, 1% of what the losing boats held goes into the chest of the race that takes bets then. Anybody can add a gift to the next race, or spread it over three or seven, in USDC, ETH, EURC or cbBTC. The chest floats ahead of the leader under the biggest giver's flag, and the winning backers get it on top of the pot, without a fee.
 What they cannot win, because of the limit of 30 times, goes on to a later race. The site shows what a gift does to the odds.
+The chest on the water grows with what is in it and gold jumps out of it now and then; from 100 USDC on it glows. When the contract has named the winner there are fireworks in that boat's colour, and its chest bursts open.
 
 **Every race can be sailed again.** The last hundred each keep [a page of their own](https://foresail.xyz/regatta): 24 hours in as many seconds, with the chart, every change of the lead, the result, and what became of the bets.
 

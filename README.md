@@ -14,7 +14,7 @@
 
 **Read the wind. Take a side.**
 
-Prediction markets on crypto prices, and a daily 24-hour race between eleven coins.
+Prediction markets on crypto prices, and a daily 24-hour race between thirteen coins.
 Permissionless: anybody can open a market, bring its result and send the payouts. A price on the chain decides, and the contract pays.
 
 <img alt="Live: status" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fstatus&style=flat-square">
@@ -30,7 +30,7 @@ Permissionless: anybody can open a market, bring its result and send the payouts
 
 </div>
 
-<p align="center"><img src="img/home-day.webp" alt="The home page by day: eleven boats, each in its coin's colours, race across turquoise water" width="100%"></p>
+<p align="center"><img src="img/home-day.webp" alt="The home page by day: the fleet, each in its coin's colours, race across turquoise water" width="100%"></p>
 <p align="center"><img src="img/home-night.webp" alt="The same page at night, under stars and northern lights" width="49%"> <img src="img/regatta.webp" alt="The Regatta: the race on the water and its standings" width="49%"></p>
 
 > [!NOTE]
@@ -71,10 +71,17 @@ takes the price on the chain. The winning side gets its stakes back and shares t
 
 <p align="center"><img src="img/maker.webp" alt="Making a market: the past price, a funnel of typical moves and the price line to drag" width="100%"></p>
 
-**The Regatta.** Eleven large coins race for 24 hours, every day from 16:00 UTC. All boats start at the same second, from zero, and stakes close before that. When a price rises its boat
-sails ahead, when it falls the boat drifts back, and the highest percentage at the finish wins. The winner's backers share the pot. If nobody backed the winner, the pot becomes treasure for the next race.
+**The Regatta.** Thirteen coins race for 24 hours, every day from 16:00 UTC. All boats start at the same second, from zero, and stakes close before that. When a price rises its boat
+sails ahead, when it falls the boat drifts back, and the first boat home that somebody backed wins. Its backers share the pot. A stake never moves to a later race.
 
 Watch it in 3D: follow any boat, look from above, or play the last hours again in seconds.
+
+**The chest.** Anybody can put a gift on the next race, or spread it over three or seven, in USDC, ETH, EURC or cbBTC. It floats ahead of the leader under the giver's flag, and the winning backers get it on top of the pot, without a fee.
+What they cannot win, because of the limit of 30 times, goes on to a later race. The site shows what a gift does to the odds.
+
+**Every race can be sailed again.** The last hundred each keep [a page of their own](https://foresail.xyz/regatta/20812): 24 hours in as many seconds, with the chart, every change of the lead, the result, and what became of the bets.
+
+<p align="center"><img src="img/race-again.webp" alt="A finished race with its own page: the boats at the finish, the chest, the standings, and a button to watch the race again" width="100%"></p>
 
 **The wind** is the whole market: what the coin in the middle of the fleet did in the last hour. When it rose the wind comes from behind, when it fell it comes from ahead, and the arrows say how strong it is, from calm to storm.
 The flags, the streaks in the air and the spray follow it. It pushes all boats alike, so it does not pick the winner, and it is not a forecast.
@@ -86,7 +93,7 @@ The flags, the streaks in the air and the spray follow it. It pushes all boats a
 | | |
 |---|---|
 | **Markets.** Every open question, the odds as two sails, and what is in the pool<br><img src="img/markets.webp" alt="The list of open markets with their odds, pools and closing times"> | **One market.** The price against the line, and what you get back if you are right<br><img src="img/market.webp" alt="A market page: odds, the price against the line, and the stake panel"> |
-| **The race from above.** Each line in the water is half a percent<br><img src="img/regatta-above.webp" alt="The Regatta from above: eleven boats between the lines of percent"> | **Follow a boat.** The leader flies the yellow spinnaker<br><img src="img/regatta-leader.webp" alt="The camera behind the leading boat, with its price now and at the start"> |
+| **The race from above.** Each line in the water is half a percent<br><img src="img/regatta-above.webp" alt="The Regatta from above: the whole fleet between the lines of percent"> | **Follow a boat.** The leader flies the yellow spinnaker<br><img src="img/regatta-leader.webp" alt="The camera behind the leading boat, with its price now and at the start"> |
 | **My stakes.** Your own pages: what you hold, how it went, your rank<br><img src="img/mine.webp" alt="My stakes: what is in play, how the markets stand, the result so far and what comes next"> | **Knots and ranks.** A record of being right; the size of a stake does not count<br><img src="img/ranks.webp" alt="The manual on knots, ranks and badges, with a slider that counts knots"> |
 | **Status.** Live sources, every coin's price, how fast the last results came<br><img src="img/status.webp" alt="The status page: network, indexer, prices, stakes, results and keeper, all working"> | **Manual.** With drawings that do the contract's own sums<br><img src="img/docs.webp" alt="The manual's first page with its chapters and a moving drawing"> |
 | **Connect.** A browser wallet, or one made with your fingerprint or face<br><img src="img/wallets.webp" alt="The list of wallets to connect with"> | **The way out.** Your money without our server<br><img src="img/exit.webp" alt="The way out: everything the contracts hold for a wallet, and one file to save"> |
@@ -188,12 +195,12 @@ depends on us. If none comes, a market is refunded.
 
 | | |
 |---|---|
-| Markets | [`0x9fDB1E06B98C58C8C9a0e7dB3eBF56989C58d17A`](https://sepolia.basescan.org/address/0x9fDB1E06B98C58C8C9a0e7dB3eBF56989C58d17A) · [source](https://repo.sourcify.dev/84532/0x9fDB1E06B98C58C8C9a0e7dB3eBF56989C58d17A) |
-| Regatta | [`0xcB5BA1598380d8FeD591BEf0fbfe976C5dbb58e2`](https://sepolia.basescan.org/address/0xcB5BA1598380d8FeD591BEf0fbfe976C5dbb58e2) · [source](https://repo.sourcify.dev/84532/0xcB5BA1598380d8FeD591BEf0fbfe976C5dbb58e2) |
-| Swap and stake | [`0xB8Eea99e0954E568D7B33d177B9C0c1aCf9A31Dd`](https://sepolia.basescan.org/address/0xB8Eea99e0954E568D7B33d177B9C0c1aCf9A31Dd) · [source](https://repo.sourcify.dev/84532/0xB8Eea99e0954E568D7B33d177B9C0c1aCf9A31Dd) |
-| Price feeds, written by our keeper | [`0x18F8…6422`](https://repo.sourcify.dev/84532/0x18F88981e0470977816e69d413df4FB944C26422) · [`0xD57D…207F`](https://repo.sourcify.dev/84532/0xD57D533590856E289d32b8f05B6687F2FB19207F) · [`0x5c49…a3bb`](https://repo.sourcify.dev/84532/0x5c4997fF449B7796BFD3eD461F8Fe80b81CEa3bb) · [`0xcc92…45d1`](https://repo.sourcify.dev/84532/0xcc92aBb18F1aFCacBE274993FDFc486e2DaE45d1) |
+| Markets | [`0xB3E1c647aA615821018DB6d616c0F8b9A4207597`](https://sepolia.basescan.org/address/0xB3E1c647aA615821018DB6d616c0F8b9A4207597) · [source](https://repo.sourcify.dev/84532/0xB3E1c647aA615821018DB6d616c0F8b9A4207597) |
+| Regatta | [`0xf41c3fdD9C2Cf7610a1817A773ac60fa03F72bfa`](https://sepolia.basescan.org/address/0xf41c3fdD9C2Cf7610a1817A773ac60fa03F72bfa) · [source](https://repo.sourcify.dev/84532/0xf41c3fdD9C2Cf7610a1817A773ac60fa03F72bfa) |
+| Swap and stake | [`0x0c248870029CF480aa7d539CbE9a462c3B1f41d1`](https://sepolia.basescan.org/address/0x0c248870029CF480aa7d539CbE9a462c3B1f41d1) · [source](https://repo.sourcify.dev/84532/0x0c248870029CF480aa7d539CbE9a462c3B1f41d1) |
+| Price feeds, written by our keeper | [`0x6067DB3964ede2446a651aeB41Ea4d350822e92F`](https://sepolia.basescan.org/address/0x6067DB3964ede2446a651aeB41Ea4d350822e92F) · [source](https://repo.sourcify.dev/84532/0x6067DB3964ede2446a651aeB41Ea4d350822e92F) |
 
-The source of all of them is verified on Sourcify as an exact match with what runs on the chain. Older comments in it say that Chainlink settles the markets. The contracts read any feed with Chainlink's interface, and here those feeds are ours.
+The source of all of them is verified on Sourcify as an exact match with what runs on the chain. The contracts read any feed with Chainlink's interface, and here those feeds are ours.
 
 Try it without a wallet:
 

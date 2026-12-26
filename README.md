@@ -57,6 +57,7 @@ Permissionless: anybody can open a market, bring its result and send the payouts
                 └───────────┬─────────────────┘
                             ▼
             3% of the losing side only:  ⅓ opener · ⅔ treasury
+            (a race: 3% treasury, and 1% into the chest of a coming race)
             sent to every wallet by itself, seconds to minutes later
 ```
 
@@ -76,7 +77,7 @@ sails ahead, when it falls the boat drifts back, and the first boat home that so
 
 Watch it in 3D: follow any boat, look from above, or play the last hours again in seconds.
 
-**The chest.** Anybody can put a gift on the next race, or spread it over three or seven, in USDC, ETH, EURC or cbBTC. It floats ahead of the leader under the giver's flag, and the winning backers get it on top of the pot, without a fee.
+**The rolling chest.** When a race is finished, 1% of what the losing boats held goes into the chest of the race that takes bets then. Anybody can add a gift to the next race, or spread it over three or seven, in USDC, ETH, EURC or cbBTC. The chest floats ahead of the leader under the biggest giver's flag, and the winning backers get it on top of the pot, without a fee.
 What they cannot win, because of the limit of 30 times, goes on to a later race. The site shows what a gift does to the odds.
 
 **Every race can be sailed again.** The last hundred each keep [a page of their own](https://foresail.xyz/regatta): 24 hours in as many seconds, with the chart, every change of the lead, the result, and what became of the bets.
@@ -119,7 +120,7 @@ The flags, the streaks in the air and the spray follow it. It pushes all boats a
 ```
  weight   = stake × (1 + ½ × time left ÷ staking time)      1.5x at the opening … 1x at the close
  at risk  = min(losing pool, 30 × winning pool)             the rest goes back to the losers, free
- fee      = 3% × at risk
+ fee      = 3% × at risk                                    a race: 1% more goes into a later chest
  winner   = stake + (at risk − fee) × weight ÷ Σ weights of the winning side
  loser    = stake × (losing pool − at risk) ÷ losing pool   mostly 0
 ```
@@ -147,7 +148,7 @@ Anybody may bring the round number. The contract looks at the neighbouring round
 | Settle with the one valid price, send payouts | yes | **yes** |
 | Stop payouts or refunds | **no** | no |
 | Take money out of a pool | **no** | only the wallet that staked |
-| Pause new stakes, limit pools, take a coin out, change fees for *new* markets (5% at most) | yes | no |
+| Pause new stakes, limit pools, take a coin out, change fees for *new* markets and races (5% at most, the chest's part included) | yes | no |
 
 The contracts cannot be upgraded. For the prices you rely on Foresail: the check against Chainlink is done by our program, not by the contract. An old price never decides: a market without a fresh one has no result, and everybody can take their stake back three days after the end. In a race the boat
 without a fresh price drops out, its backers are refunded, and the others race on.
@@ -196,9 +197,9 @@ depends on us. If none comes, a market is refunded.
 
 | | |
 |---|---|
-| Markets | [`0xa76cf688820cb95Ac5219E4cF8110f55d56C4e4a`](https://sepolia.basescan.org/address/0xa76cf688820cb95Ac5219E4cF8110f55d56C4e4a) · [source](https://repo.sourcify.dev/84532/0xa76cf688820cb95Ac5219E4cF8110f55d56C4e4a) |
-| Regatta | [`0x9A35A621018c3663c117ceF38CeBB79660E76942`](https://sepolia.basescan.org/address/0x9A35A621018c3663c117ceF38CeBB79660E76942) · [source](https://repo.sourcify.dev/84532/0x9A35A621018c3663c117ceF38CeBB79660E76942) |
-| Swap and stake | [`0x3c903720e6e92205C2a4E144FcceF8d765E2E6Db`](https://sepolia.basescan.org/address/0x3c903720e6e92205C2a4E144FcceF8d765E2E6Db) · [source](https://repo.sourcify.dev/84532/0x3c903720e6e92205C2a4E144FcceF8d765E2E6Db) |
+| Markets | [`0x0304Cd7265a058fD8501A0F57d5580B60B213C64`](https://sepolia.basescan.org/address/0x0304Cd7265a058fD8501A0F57d5580B60B213C64) · [source](https://repo.sourcify.dev/84532/0x0304Cd7265a058fD8501A0F57d5580B60B213C64) |
+| Regatta | [`0xc89d495FA60aEA46A998E808e7Ee8D1A7458f528`](https://sepolia.basescan.org/address/0xc89d495FA60aEA46A998E808e7Ee8D1A7458f528) · [source](https://repo.sourcify.dev/84532/0xc89d495FA60aEA46A998E808e7Ee8D1A7458f528) |
+| Swap and stake | [`0x6f7168c851247Fb38c8277689648Eb557636579D`](https://sepolia.basescan.org/address/0x6f7168c851247Fb38c8277689648Eb557636579D) · [source](https://repo.sourcify.dev/84532/0x6f7168c851247Fb38c8277689648Eb557636579D) |
 | Price feeds, written by our keeper | [`0x3003Bd4f53b6826020Df160d032c90aC981d96c4`](https://sepolia.basescan.org/address/0x3003Bd4f53b6826020Df160d032c90aC981d96c4) · [source](https://repo.sourcify.dev/84532/0x3003Bd4f53b6826020Df160d032c90aC981d96c4) |
 
 The source of all of them is verified on Sourcify as an exact match with what runs on the chain. The contracts read any feed with Chainlink's interface, and here those feeds are ours.

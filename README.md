@@ -75,7 +75,7 @@ takes the price on the chain. The winning side gets its stakes back and shares t
 **The Regatta.** Eleven coins race for 24 hours, every day from 16:00 UTC. All boats start at the same second, from zero, and stakes close before that. When a price rises its boat
 sails ahead, when it falls the boat drifts back, and the first boat home that somebody backed wins. Its backers share the pot. A stake never moves to a later race.
 
-Watch it in 3D: follow any boat, look from above, or play the last hours again in seconds.
+Watch it in 3D: follow any boat, look from above, or play the last hours again in seconds. In browsers with WebGPU the sea has computed waves, shadows and a day that turns into night; all others get a simpler scene.
 
 **The rolling chest.** When a race is finished, 1% of what the losing boats held goes into the chest of the race that takes bets then. Anybody can add a gift to the next race, or spread it over three or seven, in USDC, ETH, EURC or cbBTC. The chest floats ahead of the leader under the biggest giver's flag, and the winning backers get it on top of the pot, without a fee.
 What they cannot win, because of the limit of 30 times, goes on to a later race. The site shows what a gift does to the odds.

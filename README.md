@@ -73,11 +73,11 @@ takes the price on the chain. The winning side gets its stakes back and shares t
 <p align="center"><img src="img/maker.webp" alt="Making a market: the past price, a funnel of typical moves and the price line to drag" width="100%"></p>
 
 **The Regatta.** Eleven coins race for 24 hours, every day from 16:00 UTC. All boats start at the same second, from zero, and stakes close before that. When a price rises its boat
-sails ahead, when it falls the boat drifts back, and the first boat home that somebody backed wins. Its backers share the pot. A stake never moves to a later race.
+sails ahead, when it falls the boat drifts back, and the first boat home that somebody backed wins. Its backers share the pot: what everybody staked, and the chest. A stake never moves to a later race.
 
-Watch it in 3D: follow any boat, look from above, or play the last hours again in seconds. In browsers with WebGPU the sea has computed waves, shadows and a day that turns into night; all others get a simpler scene.
+Watch it in 3D: follow any boat, look from above or from the masthead, let the film cut between the views, or play the last hours again in seconds. In browsers with WebGPU the sea has computed waves, shadows and a day that turns into night; all others get a simpler scene.
 
-**The rolling chest.** When a race is finished, 1% of what the losing boats held goes into the chest of the race that takes bets then. Anybody can add a gift to the next race, or spread it over three or seven, in USDC, ETH, EURC or cbBTC. The chest floats ahead of the leader under the biggest giver's flag, and the winning backers get it on top of the pot, without a fee.
+**The rolling chest.** When a race is finished, 1% of what the losing boats held goes into the chest of the race that takes bets then. Anybody can add a gift to the next race, or spread it over three or seven, in USDC, ETH, EURC or cbBTC. The chest floats ahead of the leader under the biggest giver's flag, and the winning backers get it on top of the stakes, without a fee.
 What they cannot win, because of the limit of 30 times, goes on to a later race. The site shows what a gift does to the odds.
 The chest on the water grows with what is in it and gold jumps out of it now and then; from 100 USDC on it glows. When the contract has named the winner there are fireworks in that boat's colour, and its chest bursts open.
 
@@ -86,7 +86,7 @@ The chest on the water grows with what is in it and gold jumps out of it now and
 <p align="center"><img src="img/race-again.webp" alt="A finished race with its own page: the boats at the finish, the chest, the standings, and a button to watch the race again" width="100%"></p>
 
 **The wind** is the whole market: what the coin in the middle of the fleet did in the last hour. When it rose the wind comes from behind, when it fell it comes from ahead, and the arrows say how strong it is, from calm to storm.
-The flags, the streaks in the air and the spray follow it. It pushes all boats alike, so it does not pick the winner, and it is not a forecast.
+The flags, the streaks in the air, the spray and the weather follow it: calm water when prices are quiet, clouds and rain when the whole fleet falls hard. It pushes all boats alike, so it does not pick the winner, and it is not a forecast.
 
 <p align="center"><img src="img/race-table.webp" alt="The race in figures: the wind over it with its arrows, and a table with a bar, both prices and the change of each boat" width="100%"></p>
 

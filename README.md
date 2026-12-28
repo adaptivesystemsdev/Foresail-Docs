@@ -26,15 +26,15 @@ Permissionless: anybody can open a market, bring its result and send the payouts
 
 <sub>These are live: read from the chain by the site, a few minutes old at most.</sub>
 
-**[Play on the test network](https://foresail.xyz)** · [Status](https://foresail.xyz/status) · [Manual](https://foresail.xyz/docs) · [The way out](https://adaptivesystemsdev.github.io/Foresail-Emergency/)
+**[Play](https://foresail.xyz)** · [Status](https://foresail.xyz/status) · [Manual](https://foresail.xyz/docs) · [The way out](https://adaptivesystemsdev.github.io/Foresail-Emergency/)
 
 </div>
 
 <p align="center"><img src="img/home-day.webp" alt="The home page by day: the fleet, each in its coin's colours, race across turquoise water" width="100%"></p>
 <p align="center"><img src="img/home-night.webp" alt="The same page at night, under stars and northern lights" width="49%"> <img src="img/regatta.webp" alt="The Regatta: the race on the water and its standings" width="49%"></p>
 
-> [!NOTE]
-> **Test network.** Everything runs on Base Sepolia with worthless test money. Mainnet comes only after an outside audit.
+> [!WARNING]
+> **Real money.** Since 28 December 2026 Foresail runs on Base mainnet with real USDC. It is a hobby project. The contracts are tested, but code can have mistakes, and they cannot be changed afterwards. Stake only what you can afford to lose.
 
 ## In 30 seconds
 
@@ -188,22 +188,22 @@ So we built a keeper: a small program that listens to six large exchanges, works
 | A deciding moment is near | Results and payouts wait, so that nothing stands in a price's way |
 | Nobody is playing | Hardly any writes: prices are written for races, markets and stakes, so a quiet day costs almost nothing |
 
-Seen live on 25 December 2026: last price 4 seconds before a market's end, result 1 second after it, winner paid after 13. [Status](https://foresail.xyz/status) shows how many sources are live,
+Seen on the test network on 25 December 2026: last price 4 seconds before a market's end, result 1 second after it, winner paid after 13. [Status](https://foresail.xyz/status) shows how many sources are live,
 each coin's distance to Chainlink, and how old the price behind each of the last results was.
 
 **What you trust.** Foresail runs this keeper, and the steps above are in its code, not in the contract. A price on the chain can never be changed, and the contract proves which one decides, but that the price is honest and in time
 depends on us. If none comes, a market is refunded.
 
-## Contracts on Base Sepolia
+## Contracts on Base
 
 | | |
 |---|---|
-| Markets | [`0x0304Cd7265a058fD8501A0F57d5580B60B213C64`](https://sepolia.basescan.org/address/0x0304Cd7265a058fD8501A0F57d5580B60B213C64) · [source](https://repo.sourcify.dev/84532/0x0304Cd7265a058fD8501A0F57d5580B60B213C64) |
-| Regatta | [`0xc89d495FA60aEA46A998E808e7Ee8D1A7458f528`](https://sepolia.basescan.org/address/0xc89d495FA60aEA46A998E808e7Ee8D1A7458f528) · [source](https://repo.sourcify.dev/84532/0xc89d495FA60aEA46A998E808e7Ee8D1A7458f528) |
-| Swap and stake | [`0x6f7168c851247Fb38c8277689648Eb557636579D`](https://sepolia.basescan.org/address/0x6f7168c851247Fb38c8277689648Eb557636579D) · [source](https://repo.sourcify.dev/84532/0x6f7168c851247Fb38c8277689648Eb557636579D) |
-| Price feeds, written by our keeper | [`0x3003Bd4f53b6826020Df160d032c90aC981d96c4`](https://sepolia.basescan.org/address/0x3003Bd4f53b6826020Df160d032c90aC981d96c4) · [source](https://repo.sourcify.dev/84532/0x3003Bd4f53b6826020Df160d032c90aC981d96c4) |
+| Markets | [`0x77e364c4EC58F8Fb7B0120F621d1A1cEef3da49b`](https://basescan.org/address/0x77e364c4EC58F8Fb7B0120F621d1A1cEef3da49b) · [source](https://repo.sourcify.dev/8453/0x77e364c4EC58F8Fb7B0120F621d1A1cEef3da49b) |
+| Regatta | [`0xd2C2A253d35f610F787a4DB392db97c494bb87c3`](https://basescan.org/address/0xd2C2A253d35f610F787a4DB392db97c494bb87c3) · [source](https://repo.sourcify.dev/8453/0xd2C2A253d35f610F787a4DB392db97c494bb87c3) |
+| Swap and stake | [`0x1193e74E63E1aaD3f0b23f3108Ba8d32d46d7746`](https://basescan.org/address/0x1193e74E63E1aaD3f0b23f3108Ba8d32d46d7746) · [source](https://repo.sourcify.dev/8453/0x1193e74E63E1aaD3f0b23f3108Ba8d32d46d7746) |
+| Price feeds, written by our keeper | [`0x7C6739410B9F1E64A2bc852efa607E009Cd863cc`](https://basescan.org/address/0x7C6739410B9F1E64A2bc852efa607E009Cd863cc) · [source](https://repo.sourcify.dev/8453/0x7C6739410B9F1E64A2bc852efa607E009Cd863cc) |
 
-The source of all of them is verified on Sourcify as an exact match with what runs on the chain. The contracts read any feed with Chainlink's interface, and here those feeds are ours.
+The source of all of them is verified on Sourcify against what runs on the chain. The contracts read any feed with Chainlink's interface, and here those feeds are ours.
 
 Try it without a wallet:
 

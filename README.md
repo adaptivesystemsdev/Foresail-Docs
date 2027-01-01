@@ -14,7 +14,7 @@
 
 **Read the wind. Take a side.**
 
-Prediction markets on crypto prices, and a daily 24-hour race between eleven coins.
+Prediction markets on crypto prices, a daily 24-hour race between eleven coins, and a storm every hour in which they sink one by one.
 Permissionless: anybody can open a market, bring its result and send the payouts. A price on the chain decides, and the contract pays.
 
 <img alt="Live: status" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fforesail.xyz%2Fapi%2Fbadge%2Fstatus&style=flat-square">
@@ -57,7 +57,7 @@ Permissionless: anybody can open a market, bring its result and send the payouts
                 └───────────┬─────────────────┘
                             ▼
             3% of the losing side only:  ⅓ opener · ⅔ treasury
-            (a race: 3% treasury, and 1% into the chest of a coming race)
+            (a race or a storm: 3% treasury, and 1% into a coming chest)
             sent to every wallet by itself, seconds to minutes later
 ```
 
@@ -65,7 +65,7 @@ Permissionless: anybody can open a market, bring its result and send the payouts
 - **We cannot block your payout.** A stake stays in until the market ends. Then you get your winnings, or a refund if there is no result: without a fresh price that takes three more days. The owner can pause new stakes, never results, claims or refunds. No proxy, no upgrade, no "withdraw all".
 - **No house.** Players stake against each other. We earn a fee when somebody wins, and nothing on a refund.
 
-## Two games
+## Three games
 
 **Markets.** Pick a coin, a price and a time: "Will BTC be above $49,600 on 30 Dec 2026, 13:00 UTC?" Stake on yes or no. At that moment the contract
 takes the price on the chain. The winning side gets its stakes back and shares the losing pool, minus 3%.
@@ -84,6 +84,11 @@ The chest on the water grows with what is in it and gold jumps out of it now and
 **Every race can be sailed again.** The last hundred each keep [a page of their own](https://foresail.xyz/regatta): 24 hours in as many seconds, with the chart, every change of the lead, the result, and what became of the bets.
 
 <p align="center"><img src="img/race-again.webp" alt="A finished race with its own page: the boats at the finish, the chest, the standings, and a button to watch the race again" width="100%"></p>
+
+<p align="center"><img src="img/storm.webp" alt="Storm: the fleet in heavy seas before the next bell, with the standings" width="100%"></p>
+
+**Storm.** Every full hour the same eleven coins set off together, all from zero. Every six minutes a bell rings and the boat that is last sinks, so after ten bells one is left. The backed boat that floats longest wins the pot, and its
+backers are paid at once. A bell measures the average price of the minute before it, so a jump in the last second changes little. If a round cannot be played to its end, everybody gets the stake back. At first a boat takes 25 USDC at most.
 
 **The wind** is the whole market: what the coin in the middle of the fleet did in the last hour. When it rose the wind comes from behind, when it fell it comes from ahead, and the arrows say how strong it is, from calm to storm.
 The flags, the streaks in the air, the spray and the weather follow it: calm water when prices are quiet, clouds and rain when the whole fleet falls hard. It pushes all boats alike, so it does not pick the winner, and it is not a forecast.
@@ -145,7 +150,7 @@ Anybody may bring the round number. The contract looks at the neighbouring round
 |---|---|---|
 | Change a result, or choose which price round counts | **no** | no |
 | Open a market | yes | **yes** |
-| Publish the prices that results are read from | yes, through Foresail's own program | no |
+| Publish the prices that results are read from, Storm's bells included | yes, through Foresail's own program | no |
 | Settle with the one valid price, send payouts | yes | **yes** |
 | Stop payouts or refunds | **no** | no |
 | Take money out of a pool | **no** | only the wallet that staked |
@@ -192,7 +197,7 @@ Seen on the test network on 25 December 2026: last price 4 seconds before a mark
 each coin's distance to Chainlink, and how old the price behind each of the last results was.
 
 **What you trust.** Foresail runs this keeper, and the steps above are in its code, not in the contract. A price on the chain can never be changed, and the contract proves which one decides, but that the price is honest and in time
-depends on us. If none comes, a market is refunded.
+depends on us. If none comes, a market or a round of Storm is refunded.
 
 ## Contracts on Base
 
@@ -200,7 +205,9 @@ depends on us. If none comes, a market is refunded.
 |---|---|
 | Markets | [`0x77e364c4EC58F8Fb7B0120F621d1A1cEef3da49b`](https://basescan.org/address/0x77e364c4EC58F8Fb7B0120F621d1A1cEef3da49b) · [source](https://repo.sourcify.dev/8453/0x77e364c4EC58F8Fb7B0120F621d1A1cEef3da49b) |
 | Regatta | [`0xd2C2A253d35f610F787a4DB392db97c494bb87c3`](https://basescan.org/address/0xd2C2A253d35f610F787a4DB392db97c494bb87c3) · [source](https://repo.sourcify.dev/8453/0xd2C2A253d35f610F787a4DB392db97c494bb87c3) |
+| Storm | [`0x101FF28492A45dee517746F2b8a393E30E64DcF1`](https://basescan.org/address/0x101FF28492A45dee517746F2b8a393E30E64DcF1) · [source](https://repo.sourcify.dev/8453/0x101FF28492A45dee517746F2b8a393E30E64DcF1) |
 | Swap and stake | [`0x1193e74E63E1aaD3f0b23f3108Ba8d32d46d7746`](https://basescan.org/address/0x1193e74E63E1aaD3f0b23f3108Ba8d32d46d7746) · [source](https://repo.sourcify.dev/8453/0x1193e74E63E1aaD3f0b23f3108Ba8d32d46d7746) |
+| Swap and stake, Storm | [`0x37024D8afAaFC029C470B4cf4e5d866f883beeDD`](https://basescan.org/address/0x37024D8afAaFC029C470B4cf4e5d866f883beeDD) · [source](https://repo.sourcify.dev/8453/0x37024D8afAaFC029C470B4cf4e5d866f883beeDD) |
 | Price feeds, written by our keeper | [`0x7C6739410B9F1E64A2bc852efa607E009Cd863cc`](https://basescan.org/address/0x7C6739410B9F1E64A2bc852efa607E009Cd863cc) · [source](https://repo.sourcify.dev/8453/0x7C6739410B9F1E64A2bc852efa607E009Cd863cc) |
 
 The source of all of them is verified on Sourcify against what runs on the chain. The contracts read any feed with Chainlink's interface, and here those feeds are ours.
@@ -209,6 +216,7 @@ Try it without a wallet:
 
 ```sh
 curl -s https://foresail.xyz/api/race            # the race on the water, every boat
+curl -s https://foresail.xyz/api/storm           # the storm of this hour, bell by bell
 curl -s "https://foresail.xyz/api/markets?group=open"
 curl -sN https://foresail.xyz/api/live           # stakes and results as they happen
 curl -s https://foresail.xyz/llms-full.txt       # the whole manual as text
